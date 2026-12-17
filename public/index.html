@@ -1,8 +1,132 @@
 <!doctype html>
 <html lang="nl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Showroom</title></head>
-<body style="font-family:system-ui,sans-serif;max-width:640px;margin:80px auto;padding:0 20px">
-<h1>Showroom</h1>
-<p>Hier komt straks je eigen showroom. Komt eraan.</p>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showroom van Berden</title>
+<style>
+  :root {
+    --donkergroen: #002f2b;
+    --groen: #46b361;
+    --zand: #ece9e1;
+    --tekst: #282828;
+    --grijs: #6c6b6d;
+    --lijn: #d8d8d8;
+    --schreef: "Bodoni 72", "Bodoni MT", Didot, "Libre Bodoni", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: var(--tekst);
+    background: #fff;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+  .balk { background: var(--donkergroen); color: #fff; text-align: center; font-size: 13px; padding: 8px 0; letter-spacing: .02em; }
+  .band { background: var(--zand); font-size: 13px; padding: 9px 0; }
+  .band .wrap { display: flex; gap: 28px; flex-wrap: wrap; }
+  .band span::before { content: "✓"; display: inline-flex; align-items: center; justify-content: center; width: 15px; height: 15px; margin-right: 7px; border-radius: 50%; background: var(--groen); color: #fff; font-size: 10px; }
+
+  header { border-bottom: 1px solid var(--lijn); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 88px; }
+  .merk { font-weight: 700; font-size: 30px; color: var(--groen); letter-spacing: -.01em; line-height: 1; text-decoration: none; }
+  .merk small { display: block; font-weight: 400; font-size: 13px; color: var(--grijs); letter-spacing: 0; margin-top: 4px; }
+  nav a { color: var(--donkergroen); text-decoration: none; margin-left: 26px; font-size: 16px; padding-bottom: 30px; border-bottom: 3px solid transparent; }
+  nav a:hover, nav a.actief { border-bottom-color: var(--groen); }
+
+  .held { background: var(--donkergroen); color: #fff; padding: 96px 0 104px; position: relative; overflow: hidden; }
+  .held::after { content: ""; position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); }
+  .held .klein { text-transform: uppercase; font-size: 13px; letter-spacing: .08em; opacity: .85; margin: 0 0 14px; }
+  .held h1 { font-family: var(--schreef); font-weight: 500; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; margin: 0 0 22px; }
+  .held h1 em { color: var(--groen); }
+  .held p.intro { max-width: 560px; font-size: 18px; opacity: .9; margin: 0 0 30px; }
+  .knop { display: inline-block; background: var(--groen); color: #fff; text-decoration: none; padding: 13px 26px; font-size: 15px; border-radius: 2px; }
+  .knop:hover { background: #35aa5e; }
+
+  section { padding: 72px 0; }
+  h2 { font-family: var(--schreef); font-weight: 500; font-size: 38px; color: var(--donkergroen); margin: 0 0 8px; }
+  .sub { color: var(--grijs); margin: 0 0 36px; }
+
+  .wie { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: center; }
+  .monogram { width: 220px; height: 220px; border-radius: 50%; background: var(--zand); display: flex; align-items: center; justify-content: center; font-family: var(--schreef); font-size: 84px; color: var(--donkergroen); }
+  .gegevens { display: grid; grid-template-columns: 140px 1fr; gap: 10px 20px; margin: 22px 0 0; font-size: 16px; }
+  .gegevens dt { color: var(--grijs); text-transform: uppercase; font-size: 12px; letter-spacing: .06em; padding-top: 3px; }
+  .gegevens dd { margin: 0; color: var(--tekst); }
+
+  .tools-sectie { background: var(--zand); }
+  .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px; }
+  .tool { background: #fff; border: 1px solid var(--lijn); padding: 28px 24px 26px; min-height: 190px; display: flex; flex-direction: column; }
+  .tool .nr { font-family: var(--schreef); font-size: 34px; color: var(--groen); line-height: 1; }
+  .tool h3 { font-size: 17px; font-weight: 500; color: var(--donkergroen); margin: 16px 0 6px; }
+  .tool p { color: var(--grijs); font-size: 14px; margin: 0; flex: 1; }
+  .label { align-self: flex-start; margin-top: 18px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--donkergroen); border: 1px solid var(--donkergroen); padding: 4px 10px; }
+
+  footer { background: var(--donkergroen); color: rgba(255,255,255,.8); font-size: 13px; padding: 28px 0; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 720px) {
+    header .wrap { height: auto; padding-top: 18px; padding-bottom: 18px; flex-direction: column; gap: 14px; }
+    nav a { margin: 0 12px; padding-bottom: 6px; }
+    .wie { grid-template-columns: 1fr; }
+    .monogram { width: 140px; height: 140px; font-size: 54px; }
+    .gegevens { grid-template-columns: 1fr; gap: 2px; }
+    .gegevens dd { margin-bottom: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="balk">Showroom · AI Mode Alliance 2026</div>
+<div class="band"><div class="wrap">
+  <span>Gebouwd met Claude Code</span>
+  <span>Gewone webpagina's</span>
+  <span>Elke versie vanzelf online</span>
+</div></div>
+
+<header><div class="wrap">
+  <a class="merk" href="/">Showroom<small>van Berden</small></a>
+  <nav>
+    <a href="#wie" class="actief">Wie ik ben</a>
+    <a href="#tools">Mijn tools</a>
+  </nav>
+</div></header>
+
+<div class="held"><div class="wrap">
+  <p class="klein">Welkom in mijn showroom</p>
+  <h1>Showroom van <em>Berden</em></h1>
+  <p class="intro">Hier laat ik zien wat ik bouw in de Claude Code-reeks van de AI Mode Alliance: slimme hulpmiddelen voor online marketing en onze webshop.</p>
+  <a class="knop" href="#tools">Bekijk mijn tools</a>
+</div></div>
+
+<section id="wie"><div class="wrap wie">
+  <div class="monogram" aria-hidden="true">NF</div>
+  <div>
+    <h2>Wie ik ben</h2>
+    <p class="sub">Even voorstellen.</p>
+    <dl class="gegevens">
+      <dt>Naam</dt><dd>Nick Faassen</dd>
+      <dt>Rol</dt><dd>Online Marketing &amp; Webshop manager</dd>
+      <dt>Bedrijf</dt><dd>Berden</dd>
+    </dl>
+  </div>
+</div></section>
+
+<section id="tools" class="tools-sectie"><div class="wrap">
+  <h2>Mijn tools</h2>
+  <p class="sub">De tools die ik in deze reeks bouw, komen hier te staan.</p>
+  <div class="tools">
+    <div class="tool"><span class="nr">01</span><h3>Volgt</h3><p>Hier komt mijn eerste tool.</p><span class="label">Volgt</span></div>
+    <div class="tool"><span class="nr">02</span><h3>Volgt</h3><p>Hier komt mijn tweede tool.</p><span class="label">Volgt</span></div>
+    <div class="tool"><span class="nr">03</span><h3>Volgt</h3><p>Hier komt mijn derde tool.</p><span class="label">Volgt</span></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Showroom van Berden · Nick Faassen</span>
+  <span>Onderdeel van de AI Mode Alliance</span>
+</div></footer>
+
 </body>
 </html>
